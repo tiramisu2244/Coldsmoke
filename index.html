@@ -221,6 +221,6 @@ addEventListener('pointerdown',e=>{if(isOpen()&&!modes.contains(e.target))set(fa
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);tog.focus()}})})();
 </script>
 <script>addEventListener('error',e=>{const p=document.getElementById('loadP');if(p&&document.getElementById('load').classList.contains('on'))p.textContent='Something failed to load. Check your connection and reopen the page.'},true)</script>
-<script>window.__v='c540fff0';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==__v&&!location.search.includes(v)&&!(window.CS&&CS.net&&CS.net.room))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="game.js?v=c540fff0" defer></script>
+<script>window.__v='01be381a';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==__v&&!location.search.includes(v)&&!(window.CS&&CS.net&&CS.net.room))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="game.js?v=01be381a" defer></script>
 </body>
 </html>
