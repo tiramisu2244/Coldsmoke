@@ -221,6 +221,6 @@ addEventListener('pointerdown',e=>{if(isOpen()&&!modes.contains(e.target))set(fa
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);tog.focus()}})})();
 </script>
 <script>addEventListener('error',e=>{const p=document.getElementById('loadP');if(p&&document.getElementById('load').classList.contains('on'))p.textContent='Something failed to load. Check your connection and reopen the page.'},true)</script>
-<script src="game.js" defer></script>
+<script>window.__v='ae31d114';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==__v&&!location.search.includes(v)&&!(window.CS&&CS.net&&CS.net.room))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{})</script><script src="game.js?v=ae31d114" defer></script>
 </body>
 </html>
