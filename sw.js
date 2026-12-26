@@ -13,6 +13,8 @@ self.addEventListener('fetch', e => {
     })()); return;
   }
   if (f === 'game.js' && u.search) e.respondWith((async () => { const had = await caches.match(q.url, { cacheName: BOX }); if (had) return had; const r = await fetch(q); if (r.ok) { const b = await put(q.url, r.clone()); for (const k of await b.keys()) if (k.url.includes('/game.js?') && k.url !== q.url) await b.delete(k); } return r; })());
-  else if (/^load\/.*\.webp$/.test(f)) e.respondWith((async () => { const had = await caches.match(q.url, { cacheName: BOX }); if (had) return had; const r = await fetch(q); if (r.ok) await put(q.url, r.clone()); return r; })());
+  else if (/^(load|img)\/.*\.(webp|jpg)$/.test(f)) e.respondWith((async () => { // kept until a newer picture of the same name comes out
+    const had = await caches.match(q.url, { cacheName: BOX }); if (had) return had; const r = await fetch(q); if (r.ok) { const b = await put(q.url, r.clone()); for (const k of await b.keys()) if (k.url !== q.url && k.url.split('?')[0] === q.url.split('?')[0]) await b.delete(k); } return r;
+  })());
   else if (/\.(png|webmanifest)$/.test(f)) e.respondWith(fetch(q).then(async r => { if (r.ok) await put(q.url, r.clone()); return r; }).catch(async () => await caches.match(q.url, { cacheName: BOX }) || Response.error()));
 });
