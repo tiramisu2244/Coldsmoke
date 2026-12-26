@@ -32,11 +32,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <canvas id="gl" aria-label="Coldsmoke game view"></canvas>
 
 <style>
-#load{background:linear-gradient(#2f5f9e,#f0a58f 62%,#fff1e4 62.2%);flex-direction:column;justify-content:flex-end;padding:0 28px calc(34px + var(--b));z-index:9;color:var(--ink)}
-#load h1{font-size:clamp(36px,12vw,104px)}#load p{margin:10px 0 14px;font-size:18px}
-#bar{height:8px;background:rgba(22,32,46,.18);border-radius:4px;overflow:hidden;max-width:520px}#bar i{display:block;height:100%;width:4%;background:var(--red)}
+#load{flex-direction:column;justify-content:flex-end;padding:0 calc(20px + var(--r)) calc(44px + var(--b)) calc(20px + var(--l));z-index:9;color:var(--paper);background:linear-gradient(#2f5f9e,#f0a58f 70%,#8a6a78);overflow:hidden}
+#loadA{position:absolute;inset:0;background-size:cover;background-position:center;animation:push 9s cubic-bezier(.2,.5,.3,1) both}@keyframes push{from{transform:scale(1.09)}to{transform:none}}
+#load:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(16,24,38,.78));transition:opacity .3s}#load>:not(#loadA){position:relative;z-index:1}
+#load h1{font-size:clamp(36px,11vw,84px);text-shadow:0 2px 14px rgba(16,24,38,.5)}#loadS{margin:6px 0 0;font-size:19px;min-height:1.3em}#loadP{margin:16px 0 8px;font-size:16px}#loadB{align-self:flex-start;margin-top:14px}#loadB[hidden]{display:none}
+#bar{height:7px;background:rgba(251,245,234,.28);border-radius:4px;overflow:hidden;width:100%;max-width:520px}#bar i{display:block;height:100%;width:4%;background:var(--gold);transition:width .3s}#bar.slow i{transition:width 6s cubic-bezier(.1,.6,.3,1)}
+#load.bye{display:flex;pointer-events:none;animation:bye .85s ease both}#load.bye>:not(#loadA),#load.bye:after{opacity:0}#load.bye #loadA{animation:none}@keyframes bye{to{opacity:0}}@media (prefers-reduced-motion:reduce){#loadA{animation:none}}
 </style>
-<section id="load" class="scr on"><h1 id="loadT">Coldsmoke</h1><p id="loadP">Getting ready</p><div id="bar"><i id="barI"></i></div></section>
+<section id="load" class="scr on"><div id="loadA"></div><h1 id="loadT">Coldsmoke</h1><p id="loadS"></p><p id="loadP" role="status">Getting ready</p><div id="bar"><i id="barI"></i></div><button class="btn" id="loadB" type="button" hidden>Restart</button></section>
 
 <style>
 #title{flex-direction:column;justify-content:space-between;padding:calc(26px + var(--t)) calc(22px + var(--r)) calc(22px + var(--b)) calc(22px + var(--l))}
@@ -221,6 +224,15 @@ addEventListener('pointerdown',e=>{if(isOpen()&&!modes.contains(e.target))set(fa
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);tog.focus()}})})();
 </script>
 <script>addEventListener('error',e=>{const p=document.getElementById('loadP');if(p&&document.getElementById('load').classList.contains('on'))p.textContent='Something failed to load. Check your connection and reopen the page.'},true)</script>
-<script>window.__v='154ff5f3';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==__v&&!location.search.includes(v)&&!(window.CS&&CS.net&&CS.net.room))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="game.js?v=154ff5f3" defer></script>
+<script>window.__v='5cc47b71';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==__v&&!location.search.includes(v)&&!(window.CS&&CS.net&&CS.net.room))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script>// Brings the game itself in as one file. Shows how much has arrived, and if nothing moves for a while drops that attempt and asks again,
+// because a phone that has switched networks or been asleep can leave a download hanging for ever without an error.
+(function(){var U='game.js?v=5cc47b71',$=function(i){return document.getElementById(i)},say=function(t){$('loadP').textContent=t},bar=function(f){$('barI').style.width=Math.round(f*1000)/10+'%'},n=0,done=false;
+function run(code){if(done)return;done=true;clearInterval(eye);bar(.12);var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);if(!window.CS)viaTag(true)}
+function viaTag(again){var s=document.createElement('script');s.src=U+(U.indexOf('?')<0?'?':'&')+'try='+(++n);s.onerror=function(){fail()};document.body.appendChild(s);if(!again)setTimeout(function(){if(!window.CS)fail()},30000)}
+function fail(){say('The game is not arriving. Check your connection.');var b=$('loadB');b.hidden=false;b.onclick=function(){location.reload()}}
+var moved=0,ctl=null,eye=setInterval(function(){if(document.hidden){moved=Date.now();return}if(ctl&&Date.now()-moved>9000){var c=ctl;ctl=null;c.abort()}},500);
+function go(){if(done)return;n++;var c=ctl=new AbortController();moved=Date.now();fetch(U,{signal:c.signal,cache:n>1?'reload':'default'}).then(function(r){if(!r.ok||!r.body)throw 0;var rd=r.body.getReader(),got=0,L=[],size=2797317;return(function next(){return rd.read().then(function(x){if(x.done)return new Blob(L).text();moved=Date.now();got+=x.value.length;L.push(x.value);bar(.02+.1*Math.min(1,got/size));return next()})})()}).then(function(t){if(ctl===c)ctl=null;if(t.length<2797317*.8)throw 0;run(t)}).catch(function(){if(ctl===c)ctl=null;if(done)return;if(n<5){say('Slow connection. Trying again');setTimeout(go,400*n)}else{clearInterval(eye);done=true;viaTag()}})}
+go()})();
+</script>
 </body>
 </html>
